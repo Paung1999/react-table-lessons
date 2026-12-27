@@ -89,7 +89,7 @@ export function Lesson4Locations() {
           aria-pressed={selectedOnly}
           onClick={()=>{
             setSelectedOnly(!selectedOnly)
-            // virtualizer.scrollOffset(0)
+            virtualizer.scrollToOffset(0)
           }}
         >
          {selectedOnly ? 'Show all' : 'Show selected only'}

@@ -6,6 +6,7 @@ export type StockQuery = {
   desc: boolean
   page: number
   pageSize: number
+  lowStockOnly:boolean
 }
 export type StockPage = { rows: Stock[]; total: number }
 
@@ -15,7 +16,7 @@ export function fetchStocks(query: StockQuery, signal: AbortSignal): Promise<Sto
     const timer = setTimeout(() => {
       const text = query.search.trim().toLowerCase()
       const found = stocks
-        .filter((s) => [s.id, s.name, s.barcode].some((v) => v.toLowerCase().includes(text)))
+        .filter((s) => [s.id, s.name, s.barcode].some((v) => v.toLowerCase().includes(text)) && (!query.lowStockOnly || s.units < 20))
         .sort((a, b) => {
           const result = query.sortBy === 'units' ? a.units - b.units : a.name.localeCompare(b.name)
           return query.desc ? -result : result

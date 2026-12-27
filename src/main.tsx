@@ -6,6 +6,7 @@ import { Lesson3TanStack } from './lessons/Lesson3TanStack'
 import { Lesson4Locations } from './lessons/Lesson4Locations'
 import { Lesson5Server } from './lessons/Lesson5Server'
 import './styles.css'
+import { Lesson6SelectColumns } from './lessons/Lesson6SelectColumn'
 
 const lessons = [
   { title: '1. Basic table', Component: Lesson1Basic },
@@ -13,6 +14,7 @@ const lessons = [
   { title: '3. TanStack Table', Component: Lesson3TanStack },
   { title: '4. 10,000 rows + select', Component: Lesson4Locations },
   { title: '5. Server-side', Component: Lesson5Server },
+  { title: '6. TanStack Select Column', Component: Lesson6SelectColumns},
 ]
 
 function App() {

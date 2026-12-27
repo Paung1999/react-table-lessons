@@ -6,7 +6,7 @@ const PAGE_SIZE = 10
 export function Lesson5Server() {
   const [input, setInput] = useState('')
   const [query, setQuery] = useState<StockQuery>({
-    search: '', sortBy: 'name', desc: false, page: 0, pageSize: PAGE_SIZE,
+    search: '', sortBy: 'name', desc: false, page: 0, pageSize: PAGE_SIZE,lowStockOnly:false
   })
   const [result, setResult] = useState<StockPage>({ rows: [], total: 0 })
   const [loading, setLoading] = useState(true)
@@ -56,6 +56,21 @@ export function Lesson5Server() {
           Sort by units
         </button>
       </div>
+
+      <div>
+        <label>
+          <input
+            type="checkbox"
+            checked={query.lowStockOnly}
+            onChange={(e) => {
+               const checked = e.target.checked
+              setQuery((q)=>({...q,lowStockOnly: checked , page:0}))
+            }}
+          />
+          Low Stock Only
+        </label>
+      </div>
+
       {error && <p role="alert">{error}</p>}
       <div className={loading ? 'table-wrap busy' : 'table-wrap'} aria-busy={loading}>
         <table>
